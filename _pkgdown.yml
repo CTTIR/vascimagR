@@ -48,6 +48,7 @@ reference:
   - title: Bleeding
     contents:
       - ct_phase
+      - roi_hu
       - detect_extravasation
       - extravasation_dynamics
       - bleed_containment
