@@ -1,0 +1,5 @@
+reference,n,aorta_median,aorta_iqr,portal_median,portal_iqr
+arterial,39,332,112,70,33.5
+delayed,3,154,6.5,136,4
+non_contrast,36,36,10.25,47.25,11.25
+portal_venous,39,182,73.5,180,63

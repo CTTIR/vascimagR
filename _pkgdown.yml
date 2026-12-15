@@ -1,0 +1,123 @@
+url: https://cttir.github.io/vascimagR/
+
+template:
+  package: themakR
+
+development:
+  mode: auto
+
+articles:
+  - title: Get started
+    navbar: ~
+    contents:
+      - getting-started
+  - title: Topics
+    navbar: Topics
+    contents:
+      - vessel-geometry
+      - bleeding
+      - vascular-scores
+      - articles/open-data-validation
+
+reference:
+  - title: Images
+    contents:
+      - read_image
+      - as_vsc_image
+      - reorient_ras
+      - write_image
+      - voxel_to_world
+      - read_nrrd
+      - read_dicom_series
+      - dicom_series_table
+      - read_dicom_seg
+  - title: Vessel geometry
+    contents:
+      - vessel_centerline
+      - vessel_profile
+      - stenosis_percent
+      - vessel_cpr
+      - plot_vessel_profile
+      - plot_cpr
+  - title: Vessel lesions
+    contents:
+      - contour_abnormality
+      - vsc_aorta_reference
+      - flap_length
+      - detect_pseudoaneurysm
+  - title: Bleeding
+    contents:
+      - ct_phase
+      - detect_extravasation
+      - extravasation_dynamics
+      - bleed_containment
+      - haematoma_volume
+      - haemoperitoneum_volume
+      - sentinel_clot
+  - title: Cerebrovascular and aortic injury
+    contents:
+      - grade_biffl
+      - bcvi_criteria
+      - bcvi_screen
+      - grade_btai
+      - btai_crosswalk
+  - title: Organs, pelvis and extremity
+    contents:
+      - grade_aast_vascular
+      - wses_class
+      - wses_instability
+      - shock_index
+      - pelvic_haematoma_risk
+      - avce_class
+      - bips
+      - mess
+      - api_index
+  - title: Injury volumes
+    contents:
+      - vsc_labels
+      - lesion_volumes
+      - label_components
+      - clean_lesion_mask
+      - segmentation_agreement
+  - title: DICOM
+    contents:
+      - read_dicom_header
+      - dicom_value
+      - extract_dicom_metadata
+      - anonymize_dicom
+      - convert_batch
+      - convert_dcm2niix
+  - title: Quality control
+    contents:
+      - create_qc_log
+      - update_qc_log
+      - validate_qc_log
+      - integrity_summary
+  - title: Plots
+    contents:
+      - plot_slice
+      - plot_mip
+      - plot_lesion_volumes
+      - pal_lesion
+      - theme_vsc
+  - title: 3D and interactive
+    contents:
+      - injury_mesh
+      - plot_injury_3d
+      - view_3d
+      - view_ct
+  - title: Teaching and data
+    contents:
+      - vsc_example
+      - vsc_datasets
+      - download_dataset
+      - vsc_cache_dir
+  - title: Tools
+    contents:
+      - totalseg_vessels
+      - nnunet_predict
+      - check_tools
+      - vsc_python
+  - title: Package
+    contents:
+      - vascimagR-package

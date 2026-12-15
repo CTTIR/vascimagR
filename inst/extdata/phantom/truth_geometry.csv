@@ -1,0 +1,21 @@
+phantom,structure,quantity,value,unit,note
+tubes,straight tube,radius,3,mm,
+tubes,straight tube,length,70,mm,
+tubes,curved tube,radius,4,mm,
+tubes,curved tube,length,83.77580409572782,mm,arc of 120 degrees
+tubes,curved tube,radius_of_curvature,40,mm,
+carotid,carotid,radius,3,mm,outside the lesions
+carotid,narrowing,minimum_radius,1.7999999999999998,mm,
+carotid,narrowing,diameter_stenosis,40,percent,concentric; NASCET-like and local reference
+carotid,narrowing,area_stenosis,64,percent,
+carotid,narrowing,position_z,-10,mm,
+carotid,pseudoaneurysm,volume,173.25,mm3,sac voxels outside the lumen
+carotid,pseudoaneurysm,position_z,15,mm,
+carotid,intramural haematoma,volume,134.125,mm3,
+aorta,aorta,radius_proximal,15,mm,tapers linearly
+aorta,aorta,radius_distal,11,mm,
+aorta,aorta,length,245.70357413209905,mm,centreline of the model
+aorta,intimal flap,length,15,mm,"z from -7 to 7, 15 voxels"
+aorta,pseudoaneurysm,volume,1644,mm3,sac voxels outside the lumen
+aorta,pseudoaneurysm,position_z,25,mm,
+aorta,periaortic haematoma,volume,16060,mm3,

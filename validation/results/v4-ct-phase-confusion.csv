@@ -1,0 +1,17 @@
+reference,predicted,Freq
+arterial,arterial,38
+delayed,arterial,0
+non_contrast,arterial,0
+portal_venous,arterial,4
+arterial,delayed,0
+delayed,delayed,3
+non_contrast,delayed,0
+portal_venous,delayed,8
+arterial,non_contrast,0
+delayed,non_contrast,0
+non_contrast,non_contrast,36
+portal_venous,non_contrast,0
+arterial,portal_venous,1
+delayed,portal_venous,0
+non_contrast,portal_venous,0
+portal_venous,portal_venous,27

@@ -1,0 +1,193 @@
+---
+title: "Bleeding: contrast phases, active extravasation and haemoperitoneum"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bleeding: contrast phases, active extravasation and haemoperitoneum}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4.5, dpi = 96)
+has_pw <- requireNamespace("patchwork", quietly = TRUE)
+```
+
+```{r setup, message = FALSE}
+library(vascimagR)
+library(ggplot2)
+```
+
+On multiphase CT of an injured solid organ, contrast outside the vessels
+means a vascular injury. How it behaves between phases tells the kind of
+injury: active bleeding grows and keeps its density or fades only
+slowly into a larger pool, while a contained vascular injury
+(pseudoaneurysm, arteriovenous fistula) follows the attenuation of the
+vessels and washes out (AAST Organ Injury Scale 2018). This vignette
+measures both on the spleen phantom, together with the haemoperitoneum
+and the sentinel clot.
+
+## The phantom
+
+`vsc_example("spleen", phase = ...)` is an abdomen at 2 mm with the
+aorta, portal vein, spleen, liver, left kidney and a vertebra, in three
+phases. The spleen holds a pseudoaneurysm and an active bleed at its
+lower pole that grows through the capsule into the perisplenic space;
+blood fills the left paracolic gutter, with a denser clot next to the
+spleen.
+
+```{r truth}
+vsc_example_truth("bleeding")
+ves <- read_image(vsc_example("spleen", "vessels"))
+vsc_labels("phantom")
+phases <- c("arterial", "portal", "delayed")
+cts <- setNames(lapply(phases, function(p) read_image(vsc_example("spleen", phase = p))),
+                phases)
+```
+
+## Which phase is it?
+
+`ct_phase()` decides the contrast phase from the attenuation of the
+aorta and the portal vein, measured with `roi_hu()` in eroded masks (for
+example from TotalSegmentator's `aorta` and
+`portal_vein_and_splenic_vein` classes).
+
+```{r phase}
+hu <- sapply(cts, function(ct) c(aorta = roi_hu(ct, ves, label = 1),
+                                 portal = roi_hu(ct, ves, label = 3)))
+hu
+ct_phase(hu["aorta", ], hu["portal", ])
+ct_phase_thresholds()
+```
+
+Compare the result with the phases the phantom was drawn in (arterial,
+portal venous, delayed). The thresholds were calibrated on open
+multiphase liver CT (see `?ct_phase` and the validation article); the
+boundary between the portal venous and the delayed phase depends most on
+the injection protocol, so check the thresholds against your own.
+
+## Candidates of active extravasation
+
+`detect_extravasation()` keeps voxels in the attenuation range of
+extravasated contrast (85 to 370 HU by default) that are not vessels (the
+`exclude` mask), not bone and, inside an organ, clearly denser than the
+enhancing parenchyma.
+
+```{r detect}
+organs <- ves
+organs$data[!organs$data %in% 4:6] <- 0L      # spleen, liver, kidney
+vessels <- ves
+vessels$data[!vessels$data %in% c(1L, 3L)] <- 0L  # aorta, portal vein
+cand <- lapply(cts, detect_extravasation, exclude = vessels, organs = organs)
+cand$delayed[, c("component", "volume_ml", "mean_hu", "organ", "axial_perimeter_mm")]
+```
+
+## Growth or washout
+
+`extravasation_dynamics()` matches the candidates of all phases and
+classifies each lesion.
+
+```{r dynamics}
+dyn <- extravasation_dynamics(cts, exclude = vessels, organs = organs)
+knitr::kable(dyn[, c("lesion", "class", "volume_ml_arterial", "volume_ml_portal",
+                     "volume_ml_delayed", "hu_arterial", "hu_delayed",
+                     "perimeter_change_pct", "avce_class")], digits = 2)
+```
+
+The active bleed grows more than tenfold from the arterial to the delayed
+phase; the pseudoaneurysm keeps its size and loses its density with the
+vessels. The change of the axial perimeter of the bleed between the
+arterial and portal venous phases gives its dynamics class after
+Chomchalerm et al. (2025): `avce_class()`.
+
+```{r panel, fig.height = 5.6, dev.args = list(bg = "black")}
+# axial slice index at a height z (mm) of these RAS-stored images
+slice_at <- function(img, z) round((solve(img$affine) %*% c(0, 0, z, 1))[3]) + 1
+# crop a vsc_image to one axial slice around a point (world mm)
+crop <- function(img, centre, half_mm = 30) {
+  ijk <- round((solve(img$affine) %*% c(centre, 1))[1:3]) + 1
+  h <- c(ceiling(half_mm / img$pixdim[1:2]), 0)
+  lo <- pmax(ijk - h, 1)
+  hi <- pmin(ijk + h, dim(img$data))
+  out <- img
+  out$data <- img$data[lo[1]:hi[1], lo[2]:hi[2], lo[3]:hi[3], drop = FALSE]
+  out$affine[1:3, 4] <- img$affine[1:3, 4] + img$affine[1:3, 1:3] %*% (lo - 1)
+  out
+}
+ae_label <- data.frame(label = 1, name = "AE", colour = "#D55E00")
+panel <- function(centre, what) {
+  lapply(phases, function(p) {
+    m <- attr(cand[[p]], "mask")
+    m$data <- (m$data > 0) * 1L
+    plot_slice(crop(cts[[p]], centre), crop(m, centre), slice = 1,
+               labels = ae_label, alpha = 0.45) +
+      labs(title = paste(what, "-", p), subtitle = NULL) +
+      theme(legend.position = "none", plot.title = element_text(size = 10))
+  })
+}
+rows <- c(panel(c(-88, -26, -28), "bleed"), panel(c(-68, -18, 15), "sac"))
+if (has_pw) {
+  patchwork::wrap_plots(rows, nrow = 2) +
+    patchwork::plot_annotation(theme = theme(
+      plot.background = element_rect(fill = "black", colour = NA)))
+} else {
+  rows[[3]]
+}
+```
+
+Candidates of each phase in orange, on 6 cm crops of the axial slice.
+Top row: the active bleed at the lower pole of the spleen, from a small
+jet in the arterial phase to a large pool beyond the capsule in the
+delayed phase. Bottom row: the pseudoaneurysm inside the spleen, as dense
+as the aorta in the arterial phase; it fades with the vessels and drops
+out of the attenuation window.
+
+## Inside the organ or beyond it
+
+The AAST 2018 grade of a splenic vascular injury depends on whether
+active bleeding stays within the spleen (grade IV) or extends into the
+peritoneum (grade V). `bleed_containment()` measures the part of each
+lesion inside the organ:
+
+```{r containment}
+lesions <- read_image(vsc_example("spleen", "mask", phase = "delayed"))
+cont <- bleed_containment(lesions, ves, label = 4)
+cont
+beyond <- cont$extends_beyond[cont$lesion == 4]
+grade_aast_vascular("spleen", vascular_injury = TRUE, active_bleeding = TRUE,
+                    bleeding_beyond = beyond)
+```
+
+## Haemoperitoneum and sentinel clot
+
+`haemoperitoneum_volume()` segments fluid of blood density (30 to 70 HU)
+in the peritoneal cavity after a median filter; `sentinel_clot()` finds
+the densest collection of clotted blood, which points to the bleeding
+organ (Orwig and Federle 1989).
+
+```{r haemoperitoneum}
+cavity <- vsc_example("spleen", "cavity")
+hp <- haemoperitoneum_volume(cts$portal, cavity, exclude = ves)
+hp
+sentinel_clot(cts$portal, attr(hp, "mask"), organs = ves)
+```
+
+```{r hp-slice, fig.height = 4.5, fig.width = 5, dev.args = list(bg = "black")}
+blood <- attr(hp, "mask")
+plot_slice(cts$portal, blood, slice = slice_at(cts$portal, 5),
+           window = "soft_tissue",
+           labels = data.frame(label = 1, name = "HP"))
+```
+
+## A haematoma around a vessel
+
+`haematoma_volume()` grows a haematoma of blood density from a seed point
+(or takes all of it in a region) and reports the voxel volume next to
+the ABC/2 estimate used in many clinical studies.
+
+```{r haematoma}
+aorta_ct <- read_image(vsc_example("aorta"))
+hm <- haematoma_volume(aorta_ct, seed = c(-5, -40, 5))
+hm
+pelvic_haematoma_risk(hm$volume_ml)
+```

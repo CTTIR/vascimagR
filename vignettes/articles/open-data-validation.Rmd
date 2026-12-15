@@ -1,0 +1,177 @@
+---
+title: "Validation on phantoms and open data"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", echo = FALSE,
+                      fig.width = 7, fig.height = 3.5, dpi = 96)
+find_root <- function() {
+  d <- normalizePath(getwd())
+  for (i in 1:6) {
+    if (file.exists(file.path(d, "DESCRIPTION"))) return(d)
+    d <- dirname(d)
+  }
+  NA_character_
+}
+root <- find_root()
+results <- if (is.na(root)) NA_character_ else file.path(root, "validation", "results")
+show <- function(name, digits = 3) {
+  f <- file.path(results, name)
+  if (is.na(results) || !file.exists(f)) {
+    cat("*Not run.*\n")
+    return(invisible(NULL))
+  }
+  x <- utils::read.csv(f, check.names = FALSE)
+  print(knitr::kable(x, digits = digits))
+  invisible(x)
+}
+```
+
+```{r setup, message = FALSE, echo = TRUE}
+library(vascimagR)
+library(ggplot2)
+```
+
+vascimagR is checked in two ways: on the bundled phantoms, whose truth
+is known exactly, and on open imaging data with expert segmentations. The
+scripts are in the package sources under `validation/`
+(`v1-phantoms.R` to `v7-rsna-extravasation.R`). Each reads the location
+of its data from an environment variable, skips cleanly when it is not
+set, unpacks archives to a temporary folder that it deletes afterwards
+and writes only numbers to `validation/results/`. No images or case-level
+data of the open collections are shown here or shipped with the package.
+
+| Run | Data | Licence / terms | What is measured |
+|---|---|---|---|
+| V1 | bundled phantoms | package (MIT) | every measure against its truth |
+| V2 | TotalSegmentator v2.0.1 small subset; AVT | CC BY 4.0; AVT as its source collections (CC BY-NC-SA 4.0 or EULA) | aortic centerline and diameter profile; fit of the normal aortic diameter (TotalSegmentator only) |
+| V3 | Graz type B aortic dissection (figshare 22269091) | unknown for the data files (article CC BY 4.0) | sensitivity of `flap_length()` and `contour_abnormality()` |
+| V4 | IDC `hcc_tace_seg` (HCC-TACE-Seg) | CC BY 4.0 | calibration and accuracy of `ct_phase()` |
+| V5 | TopCoW 2024 CTA labels; TotalSegmentator carotids | open use with attribution, commercial use needs permission; CC BY 4.0 | false-positive narrowing in presumably uninjured arteries |
+| V6 | DIAS (DSA) | CC BY 4.0 | smoke test of the centerline and width on 2D angiography |
+| V7 | RSNA 2023 Abdominal Trauma Detection | competition rules, non-commercial, no redistribution | detection of active extravasation (prepared, not yet run) |
+
+Only the fitted numbers from CC BY data (the aortic diameter reference
+from TotalSegmentator and the contrast-phase thresholds from
+`hcc_tace_seg`) are shipped with the package; results on the other
+collections are reported as summary numbers only.
+
+## V1: phantoms
+
+Every geometry and bleeding function on the bundled phantoms
+(`vsc_example()`), compared with `vsc_example_truth()`.
+
+```{r v1, results = "asis"}
+show("v1-phantoms.csv")
+```
+
+Lengths and diameters of tubes, the degree of narrowing, the flap length
+and the bleeding volumes are within a few per cent of the truth. The
+pseudoaneurysm volume is underestimated, most for the small sac on the
+curved carotid: near the neck of a sac on one side of a vessel the
+orthogonal sections do not cut all of it.
+
+## V2: aortic geometry and the normal aortic diameter
+
+`vessel_centerline()` and `vessel_profile()` on complete aortas (aortic
+root to bifurcation) of the TotalSegmentator small subset. The mean and
+standard deviation of the equivalent diameter, at 41 positions from the
+root (0) to the bifurcation (1), form the reference used by
+`contour_abnormality(reference = "aorta")`.
+
+```{r v2, results = "asis"}
+show("v2-totalseg-summary.csv")
+show("v2-totalseg-loo.csv")
+```
+
+```{r v2-reference}
+ref_file <- system.file("extdata", "reference", "aorta_diameter.csv",
+                        package = "vascimagR")
+has_ref <- nzchar(ref_file)
+```
+
+```{r v2-plot, eval = has_ref}
+ref <- vsc_aorta_reference()
+ggplot(ref, aes(position, mean_mm)) +
+  geom_ribbon(aes(ymin = mean_mm - 2 * sd_mm, ymax = mean_mm + 2 * sd_mm),
+              fill = "#B03A48", alpha = 0.2) +
+  geom_line(colour = "#B03A48", linewidth = 0.8) +
+  labs(x = "Position along the aorta (0 root, 1 bifurcation)",
+       y = "Equivalent diameter (mm)",
+       caption = "Mean and 2 SD; TotalSegmentator v2.0.1 (CC BY 4.0)") +
+  theme_minimal()
+```
+
+On the Aortic Vessel Tree collection (numbers only):
+
+```{r v2-avt, results = "asis"}
+show("v2-avt-summary.csv")
+```
+
+## V3: aortic dissection
+
+On CT angiography of type B aortic dissection, the lumen (true and false
+lumen together) is given and the flap between them must be found in the
+image.
+
+```{r v3, results = "asis"}
+show("v3-dissection-flap.csv")
+```
+
+## V4: contrast phase
+
+Attenuation of the aorta and the portal vein from the expert
+segmentations, looked up in every series of the same study. The
+reference phase comes from the series description (unenhanced series) and
+the order of the contrast-enhanced series; it is a proxy, not a reading.
+
+```{r v4, results = "asis"}
+show("v4-ct-phase-summary.csv")
+show("v4-ct-phase-attenuation.csv", digits = 0)
+```
+
+```{r v4-confusion, results = "asis"}
+f <- file.path(results, "v4-ct-phase-confusion.csv")
+if (!is.na(results) && file.exists(f)) {
+  conf <- utils::read.csv(f)
+  print(knitr::kable(stats::xtabs(Freq ~ reference + predicted, conf)))
+}
+```
+
+The thresholds shipped with the package:
+
+```{r v4-thresholds}
+ct_phase_thresholds()
+```
+
+## V5: narrowing in presumably uninjured arteries
+
+The share of segments in which `stenosis_percent()` reports a narrowing
+of 25 % or more (the Biffl grade II threshold) or 50 % or more, in
+arteries without known injury: a proxy of the specificity.
+
+```{r v5, results = "asis"}
+show("v5-stenosis-specificity.csv")
+```
+
+## V6: digital subtraction angiography
+
+The vessel masks of DIAS are treated as one-slice volumes. The mean
+width from the inscribed radius along the centerline is compared with an
+independent estimate, the mask area divided by the centerline length.
+
+```{r v6, results = "asis"}
+show("v6-dsa-width.csv")
+```
+
+## V7: active extravasation in abdominal trauma CT
+
+Prepared for the RSNA 2023 Abdominal Trauma Detection data (series and
+patient labels of active extravasation, slice-level labels for part of
+the series). It will be run once access to the data is in place.
+
+```{r v7, results = "asis"}
+show("v7-rsna-series.csv")
+show("v7-rsna-cutoffs.csv")
+show("v7-rsna-slice.csv")
+```

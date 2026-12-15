@@ -1,0 +1,5 @@
+dependencies:
+  - name: vsc-viewer-style
+    version: 1.0.0
+    src: htmlwidgets
+    stylesheet: vsc_viewer.css

@@ -1,0 +1,42 @@
+Third-party data in vascimagR
+
+inst/extdata/anatomy/ (the "vessel_anatomy" example label map and its
+volume table) is derived from one case of the TotalSegmentator v2.0.1
+small subset:
+
+  Wasserthal J, Breit HC, Meyer MT, et al. (2023). TotalSegmentator:
+  robust segmentation of 104 anatomic structures in CT images. Radiology:
+  Artificial Intelligence 5(5):e230024. doi:10.1148/ryai.230024
+  Data: doi:10.5281/zenodo.10047263, licensed under the Creative Commons
+  Attribution 4.0 International licence (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+Changes: only the segmentation masks are used (no CT intensities); the
+vessel, heart, kidney and vertebra masks were merged into one label map
+at the native 1.5 mm grid, cropped and reoriented to RAS (see
+data-raw/make_vessel_anatomy.R in the package source). The derived files are distributed under
+the same CC BY 4.0 licence.
+
+inst/extdata/reference/aorta_diameter.csv (mean and SD of the aortic
+diameter along the aorta) holds summary numbers fitted on aorta masks of
+the same TotalSegmentator v2.0.1 small subset (CC BY 4.0, credited above)
+by validation/v2-aorta-reference.R in the package source.
+
+inst/extdata/reference/ct_phase_thresholds.csv holds three thresholds
+fitted by validation/v4-ct-phase.R on the IDC collection hcc_tace_seg:
+
+  HCC-TACE-Seg collection of The Cancer Imaging Archive, distributed by
+  the NCI Imaging Data Commons (collection_id hcc_tace_seg), licensed
+  under CC BY 4.0. No image data are included.
+
+Everything else
+
+The example phantoms in inst/extdata/phantom/ are drawn from geometric
+shapes (tubes, spheres, ellipsoids) by a script in data-raw/ and are
+covered by the package's MIT licence; no patient data or third-party image
+is used. The synthetic DICOM files in inst/extdata/dicom/ were written by
+data-raw/make_example_dicom.py and contain no data of a real person.
+
+Figures derived from the TotalSegmentator anatomy example (man/figures/,
+vignettes) render the bundled masks credited above; rendered surfaces are
+smoothed for display only.

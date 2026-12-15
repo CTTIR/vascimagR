@@ -1,0 +1,8 @@
+# Thresholds of ct_phase() (HU), fitted by validation/v4-ct-phase.R by grid search (balanced accuracy)
+# on 117 CT series/acquisitions of 39 patients of the IDC collection hcc_tace_seg
+# (HCC-TACE-Seg, CC BY 4.0); reference = series description and acquisition order.
+# Accuracy 0.889 (fitted), 0.872 (leave one patient out); 3 delayed-phase series only; 2026-12-15.
+threshold,value
+enhanced,85
+arterial_gap,90
+portal,140

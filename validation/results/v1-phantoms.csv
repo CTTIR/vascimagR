@@ -1,0 +1,24 @@
+phantom,measure,unit,truth,estimate,error,relative_error_pct
+tubes,straight tube length,mm,70,67.96,-2.044,-2.92
+tubes,straight tube diameter (median),mm,6,5.991,-0.00922,-0.1537
+tubes,straight tube radius (distance transform),mm,3,3.013,0.01335,0.4449
+tubes,"straight tube centerline offset (max, inner)",mm,0,0.03231,0.03231,Inf
+tubes,curved tube length,mm,83.77580409572782,84.73,0.9569,1.142
+tubes,curved tube diameter (median),mm,8,7.974,-0.02614,-0.3268
+tubes,curved tube radius (distance transform),mm,4,3.855,-0.1447,-3.617
+tubes,"curved tube centerline offset (max, inner)",mm,0,0.2829,0.2829,Inf
+carotid,diameter stenosis (NASCET-like),%,40,38.88,-1.121,-2.802
+carotid,area stenosis,%,64,62.73,-1.273,-1.989
+carotid,pseudoaneurysm volume,mm3,173.25,134,-39.27,-22.67
+aorta,centerline length,mm,245.70357413209905,243.2,-2.509,-1.021
+aorta,intimal flap length,mm,15,15.36,0.3579,2.386
+aorta,pseudoaneurysm volume,mm3,1644,1458,-186.3,-11.33
+aorta,periaortic haematoma volume,mm3,16060,15960,-100,-0.6227
+spleen,contrast phase correct (fraction),fraction,1,1,0,0
+spleen,"active bleeding volume, arterial",mL,0.264,0.264,-5.551e-17,-2.103e-14
+spleen,"active bleeding volume, portal",mL,1.432,1.432,-2.22e-16,-1.551e-14
+spleen,"active bleeding volume, delayed",mL,4.12,4.12,-8.882e-16,-2.156e-14
+spleen,dynamics classes correct (2 lesions),fraction,1,1,0,0
+spleen,"active bleeding inside spleen, delayed",mL,1.488,2.008,0.52,34.95
+spleen,"haemoperitoneum incl. clot, portal",mL,74.784,71.34,-3.44,-4.6
+spleen,sentinel clot next to the spleen,fraction,1,1,0,0

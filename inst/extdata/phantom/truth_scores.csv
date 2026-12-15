@@ -1,0 +1,10 @@
+phantom,score,expected,basis
+carotid,grade_biffl,3,pseudoaneurysm (the narrowing alone is grade 2: intramural haematoma with >= 25 % narrowing)
+aorta,grade_btai svs,3,pseudoaneurysm (external contour abnormality); no rupture
+aorta,grade_btai harborview2012,3,external contour abnormality
+aorta,grade_btai harborview2016,moderate,SVS 3
+aorta,grade_btai vancouver,3,pseudoaneurysm
+spleen,grade_aast_vascular,5,active bleeding extending beyond the spleen into the peritoneum (the contained pseudoaneurysm alone is grade 4)
+spleen,ct_phase arterial,arterial,"aorta 320 HU, portal vein 110 HU"
+spleen,ct_phase portal,portal_venous,"aorta 170 HU, portal vein 180 HU"
+spleen,ct_phase delayed,delayed,"aorta 120 HU, portal vein 125 HU"

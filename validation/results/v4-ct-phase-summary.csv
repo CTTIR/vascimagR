@@ -1,0 +1,2 @@
+dataset,patients,series,enhanced,arterial_gap,portal,accuracy_fitted,balanced_accuracy_fitted,accuracy_leave_one_patient_out
+IDC hcc_tace_seg,39,117,85,90,140,0.8888888888888888,0.9166666666666666,0.8717948717948718

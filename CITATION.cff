@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "vascimagR: Traumatic Vascular Injury Imaging: CT Angiography and Scores"
+version: 0.1.0
+authors:
+  - family-names: "Heller"
+    given-names: "R."
+    affiliation: "Ulm University"
+repository-code: "https://github.com/CTTIR/vascimagR"
+url: "https://cttir.github.io/vascimagR/"
+license: MIT
+keywords:
+  - vascular trauma
+  - CT angiography
+  - blunt cerebrovascular injury
+  - blunt thoracic aortic injury
+  - active extravasation
+  - vessel centerline
+  - r-package

@@ -1,0 +1,2 @@
+dataset,masks,failed,branches_median,width_dt_median_px,width_area_median_px,width_ratio_median,width_ratio_iqr,width_correlation,seconds_median
+DIAS (Zenodo 11637181),60,0,196,3.7603759201228915,3.87213853852787,0.9667781638001685,0.05179089408221671,0.9760134477211739,3.1964128017425537

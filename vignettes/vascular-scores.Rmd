@@ -1,0 +1,205 @@
+---
+title: "Clinical grades and scores of vascular injury"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Clinical grades and scores of vascular injury}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4, dpi = 96)
+```
+
+```{r setup, message = FALSE}
+library(vascimagR)
+library(ggplot2)
+```
+
+The grading systems of vascular injury are built from a handful of
+imaging features and clinical findings. vascimagR encodes each of them as
+a vectorised R function that takes those features, so the grades can be
+computed for a whole study table at once and fed directly from the
+measurements of the geometry and bleeding functions. The help page of
+every function cites the original definition; where only a secondary
+source was available this is stated there. The functions encode the
+logic of each system in their own words: they do not reproduce the
+published tables.
+
+Missing inputs are handled conservatively: an unknown feature is set
+once to absent and once to present, and the grade is `NA` only when the
+two results differ.
+
+## Blunt cerebrovascular injury
+
+### Screening
+
+`bcvi_screen()` checks a patient table against the Denver criteria, the
+expanded Denver criteria (2012 and 2016) and the Memphis criteria and
+reports which criteria fired. `bcvi_criteria()` lists the criteria and
+the sets they belong to.
+
+```{r bcvi-criteria}
+crit <- bcvi_criteria()
+table(crit$type)
+colSums(crit[, c("denver", "denver_expanded_2012", "denver_expanded_2016",
+                 "memphis")])
+```
+
+```{r bcvi-screen}
+patients <- data.frame(
+  mandible_fracture = c(TRUE, FALSE, FALSE),
+  lefort_2_3 = c(FALSE, TRUE, FALSE),
+  cervical_bruit = c(FALSE, FALSE, FALSE),
+  horner_syndrome = c(FALSE, FALSE, TRUE)
+)
+bcvi_screen(patients, "denver")
+bcvi_screen(patients, "denver_expanded_2012")
+bcvi_screen(patients, "memphis")
+```
+
+The first patient has only a mandible fracture: positive under the
+expanded criteria, but with criteria not recorded the other sets cannot
+be decided and give `NA`.
+
+### Grading: Biffl (Denver) scale
+
+`grade_biffl()` takes the CT angiographic features of a cervical artery.
+The degree of luminal narrowing separates grade I (below 25 %) from grade
+II (25 % or more); it comes straight from `stenosis_percent()`.
+
+```{r biffl}
+grade_biffl(dissection = TRUE, narrowing_pct = c(10, 25, 60))
+grade_biffl(pseudoaneurysm = TRUE)
+grade_biffl(occlusion = TRUE)
+grade_biffl(transection = TRUE)
+```
+
+From the carotid phantom:
+
+```{r biffl-phantom}
+cv <- read_image(vsc_example("carotid", "vessels"))
+cl <- vessel_centerline(cv, label = 2)
+prof <- vessel_profile(cv, cl, label = 2)
+narrowing <- stenosis_percent(prof)$percent
+psa <- detect_pseudoaneurysm(cv, cl, prof, label = 2)
+c(narrowing_pct = round(narrowing, 1), pseudoaneurysm = nrow(psa) > 0)
+grade_biffl(dissection = TRUE, narrowing_pct = narrowing,
+            pseudoaneurysm = nrow(psa) > 0)
+```
+
+## Blunt thoracic aortic injury
+
+Four schemes grade the same few features: the length of the intimal
+flap, intramural haematoma, an abnormal external contour of the aorta
+(pseudoaneurysm), free extravasation and haemothorax. `grade_btai()`
+takes the features once and the scheme as an argument;
+`btai_crosswalk()` shows all four side by side.
+
+```{r btai}
+grade_btai(flap_length_mm = c(0, 6, 10, 14))
+grade_btai(flap_length_mm = c(0, 6, 10, 14), scheme = "vancouver")
+grade_btai(external_contour_abnormality = TRUE, haemothorax = c(FALSE, TRUE),
+           scheme = "harborview2016")
+knitr::kable(btai_crosswalk())
+```
+
+The aortic phantom's flap is measured with `flap_length()`:
+
+```{r btai-phantom}
+av <- read_image(vsc_example("aorta", "vessels"))
+acl <- vessel_centerline(av, label = 1)
+flap <- flap_length(read_image(vsc_example("aorta")), av, acl, label = 1)
+knitr::kable(btai_crosswalk(flap_length_mm = flap$length_mm[1],
+                            external_contour_abnormality = TRUE), digits = 1)
+```
+
+## Solid organs: AAST 2018 vascular injury and WSES
+
+The 2018 update of the AAST Organ Injury Scale for spleen, liver and
+kidney added the vascular findings on CT: a contained vascular injury
+(pseudoaneurysm or arteriovenous fistula) or active bleeding confined to
+the organ, versus active bleeding extending beyond it into the
+peritoneum or retroperitoneum. `grade_aast_vascular()` gives the
+vascular grade and combines it with a parenchymal grade supplied by the
+user.
+
+```{r aast}
+grade_aast_vascular("spleen", vascular_injury = TRUE)
+grade_aast_vascular("spleen", active_bleeding = TRUE,
+                    bleeding_beyond = c(FALSE, TRUE))
+grade_aast_vascular(c("liver", "kidney"), vascular_injury = TRUE,
+                    parenchymal_grade = c(2, 4))
+```
+
+Whether bleeding extends beyond the organ is measured on the spleen
+phantom with `bleed_containment()`:
+
+```{r aast-phantom}
+ves <- vsc_example("spleen", "vessels")
+cont <- bleed_containment(vsc_example("spleen", "mask", phase = "delayed"),
+                          ves, label = 4)
+cont
+aast <- grade_aast_vascular("spleen", active_bleeding = TRUE,
+                            bleeding_beyond = cont$extends_beyond[cont$lesion == 4])
+aast
+```
+
+The WSES classification adds haemodynamic status to the anatomical
+grade. `wses_instability()` applies the WSES definition of instability
+and `shock_index()` gives heart rate over systolic pressure.
+
+```{r wses}
+shock_index(hr = c(80, 120), sbp = c(120, 100))
+unstable <- wses_instability(sbp = 85, hr = 115, signs_of_hypoperfusion = TRUE)
+unstable
+wses_class("spleen", aast_grade = aast$grade, unstable = unstable)
+wses_class("spleen", aast_grade = 1:5, unstable = FALSE)
+wses_class("pelvis", pelvic_pattern = c("LC-I", "APC-III", "VS"),
+           unstable = c(FALSE, FALSE, TRUE))
+```
+
+## Bleeding
+
+`pelvic_haematoma_risk()` flags pelvic haematoma volumes above the
+500 mL found by Blackmore et al. (2003) to carry a higher risk of
+arterial injury; `avce_class()` gives the dynamics class of active
+vascular contrast extravasation from the change of a 2D measure between
+the arterial and the portal venous phase (Chomchalerm et al. 2025).
+
+```{r bleeding-scores}
+pelvic_haematoma_risk(c(120, 500, 650))
+avce_class(ap = c(20, 20, 20), pvp = c(60, 90, 120))
+avce_class(ap = 30, pvp = 400, measure = "area")
+```
+
+```{r avce-plot}
+grid <- data.frame(pct = seq(0, 600, by = 5))
+grid$class <- avce_class(ap = 100, pvp = 100 + grid$pct)$class
+ggplot(grid, aes(pct, 1, fill = class)) +
+  geom_tile() +
+  scale_fill_manual(values = c(slow = "#5B9279", moderate = "#E8A33D",
+                               rapid = "#B03A48")) +
+  scale_y_continuous(breaks = NULL) +
+  labs(x = "Change of the extravasation perimeter, arterial to portal venous (%)",
+       y = NULL, fill = "AVCE class") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+## Extremity and bowel
+
+`mess()` is the Mangled Extremity Severity Score (the point table is
+taken from a secondary source, see the help page), `api_index()` the
+arterial pressure index (a value below 0.90 calls for imaging of the
+limb's arteries) and `bips()` the Bowel Injury Prediction Score.
+
+```{r extremity}
+mess(skeletal = "high", ischaemia = "pulseless", ischaemia_hours = c(2, 8),
+     shock = "transient", age = 45)
+api <- api_index(distal_pressure = c(120, 95), reference_pressure = 125)
+api
+api < 0.90
+bips(wbc = c(12, 18), tenderness = c(TRUE, TRUE), mesenteric_ct_grade = c(2, 4))
+```

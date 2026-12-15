@@ -1,0 +1,13 @@
+phase,lesion,volume_ml,hu,inside_spleen_ml,class
+arterial,pseudoaneurysm,0.88,300,0.88,contained_vascular_injury
+arterial,active bleeding,0.264,250,0.064,active_bleeding
+arterial,haemoperitoneum,74.04,40,NA,NA
+arterial,sentinel clot,1.504,62,NA,NA
+portal,pseudoaneurysm,0.88,165,0.88,contained_vascular_injury
+portal,active bleeding,1.432,220,0.47200000000000003,active_bleeding
+portal,haemoperitoneum,73.28,40,NA,NA
+portal,sentinel clot,1.504,62,NA,NA
+delayed,pseudoaneurysm,0.88,115,0.88,contained_vascular_injury
+delayed,active bleeding,4.12,190,1.488,active_bleeding
+delayed,haemoperitoneum,71.696,40,NA,NA
+delayed,sentinel clot,1.504,62,NA,NA

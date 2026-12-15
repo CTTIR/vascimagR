@@ -1,0 +1,2 @@
+check,cases,mean_fraction,cases_with_any
+leave-one-out sections with |z| > 3 (TotalSegmentator),40,0.005487804878048781,3

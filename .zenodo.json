@@ -1,0 +1,36 @@
+{
+  "upload_type": "software",
+  "title": "vascimagR: Traumatic Vascular Injury Imaging: CT Angiography and Scores",
+  "version": "0.1.0",
+  "description": "<p>vascimagR provides building blocks for the analysis of traumatic vascular injuries on CT angiography and multiphase CT in research and teaching: vessel centerlines, diameter and area profiles, stenosis percentages and curved planar reformations computed in pure R; intimal flap length, external contour abnormality and pseudoaneurysm volume; contrast phase, active extravasation candidates and their growth or washout across phases, containment within an organ, haematoma and haemoperitoneum volumes; the Denver (Biffl) grades and BCVI screening criteria, the SVS, Harborview and Vancouver grades of blunt thoracic aortic injury, the vascular component of the 2018 AAST organ injury scale, WSES classes, MESS, the arterial pressure index, BIPS and extravasation dynamics classes; NIfTI, NRRD and DICOM input in R, plots, 3D surfaces and a catalogue of open vascular imaging datasets. Synthetic CT phantoms with known vessels and injuries let every example run without patient data.</p>",
+  "creators": [
+    {
+      "name": "Heller, R.",
+      "affiliation": "Ulm University"
+    }
+  ],
+  "contributors": [],
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "vascular-trauma",
+    "ct-angiography",
+    "blunt-cerebrovascular-injury",
+    "aortic-injury",
+    "active-extravasation",
+    "vessel-centerline",
+    "medical-imaging",
+    "r-package",
+    "rstats"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CTTIR/vascimagR",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Prepared draft. Not yet published."
+}
