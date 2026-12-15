@@ -106,3 +106,14 @@ test_that("Slicer segmentations keep segment names; layers are merged", {
   expect_error(read_nrrd(f5), "volume", class = "vascimagR_error_input")
   expect_equal(read_nrrd(f5, volume = 2)$data, vol[, , , 2])
 })
+
+test_that("a detached header cannot read a data file outside its folder", {
+  outside <- withr::local_tempdir()
+  inside <- withr::local_tempdir()
+  writeBin(as.raw(1:8), file.path(outside, "secret.raw"))
+  hdr <- file.path(inside, "img.nhdr")
+  writeLines(c("NRRD0004", "type: uint8", "dimension: 3", "sizes: 2 2 2",
+               "encoding: raw",
+               paste0("data file: ", file.path(outside, "secret.raw"))), hdr)
+  expect_error(read_nrrd(hdr), class = "vascimagR_error_input")
+})

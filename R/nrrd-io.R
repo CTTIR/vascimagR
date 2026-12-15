@@ -236,6 +236,19 @@ nrrd_data_bytes <- function(path, head, f, encoding, n_bytes) {
     }
     dfile <- if (grepl("^(/|[A-Za-z]:)", datafile)) datafile else
       file.path(dirname(path), datafile)
+    # A detached header may only point to a data file in its own folder or
+    # below it, so that a header from elsewhere cannot read arbitrary files.
+    if (file.exists(dfile)) {
+      home <- normalizePath(dirname(path), winslash = "/", mustWork = TRUE)
+      real <- normalizePath(dfile, winslash = "/", mustWork = TRUE)
+      if (!startsWith(real, paste0(sub("/$", "", home), "/")) ||
+          !utils::file_test("-f", real)) {
+        cli::cli_abort(c("NRRD data file lies outside the header folder: {.path {datafile}}",
+                         "i" = "Move the data file next to the header."),
+                       class = "vascimagR_error_input")
+      }
+      dfile <- real
+    }
     if (!file.exists(dfile)) {
       cli::cli_abort("NRRD data file not found: {.path {dfile}}",
                      class = "vascimagR_error_input")
