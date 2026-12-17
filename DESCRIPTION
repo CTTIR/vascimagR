@@ -39,6 +39,9 @@ Description: Building blocks for the analysis of traumatic vascular
     and nnU-Net as optional external tools, and catalogues open vascular
     imaging datasets. Synthetic CT phantoms with known vessels and injuries
     let every example run without patient data.
+License: MIT + file LICENSE
+Copyright: See inst/COPYRIGHTS for the anatomy example and the reference
+    curves derived from TotalSegmentator and HCC-TACE-Seg data (CC BY 4.0).
 URL: https://github.com/CTTIR/vascimagR, https://cttir.github.io/vascimagR/
 BugReports: https://github.com/CTTIR/vascimagR/issues
 Encoding: UTF-8

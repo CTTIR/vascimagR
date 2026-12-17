@@ -61,7 +61,7 @@
 #' @examples
 #' ves <- vsc_example("aorta", "vessels")
 #' cl <- vessel_centerline(ves, label = 1)
-#' prof <- vessel_profile(ves, cl, label = 1)
+#' prof <- vessel_profile(ves, cl, label = 1, resolution_mm = 1)
 #' ca <- contour_abnormality(prof)
 #' attr(ca, "segments")
 #' plot_vessel_profile(ca)

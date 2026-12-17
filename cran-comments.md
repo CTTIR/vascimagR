@@ -3,14 +3,17 @@
 This is a new submission of `vascimagR` (version 0.1.0). Draft: not yet
 submitted.
 
-## Test environments
+## Test environment and results
 
-* Local: Linux (x86_64-pc-linux-gnu): `R CMD check --as-cran`.
+Ubuntu 26.04.1, R 4.6.2 (2026-10-29), 17 December 2026.
+The built source archive was checked with `R CMD check --as-cran`,
+including examples, tests, rebuilt vignettes, and PDF and HTML manuals.
 
-## R CMD check results
+0 errors | 0 warnings | 1 note
 
-0 errors | 0 warnings | 0 notes (locally; CRAN will add the "New
-submission" NOTE).
+The note identifies this as a new submission. The test suite recorded
+1,044 passing assertions and 9 expected skips, with no failures or warnings.
+Both example modes passed without timing notes.
 
 ## Notes for CRAN
 
@@ -26,3 +29,8 @@ submission" NOTE).
   `tempdir()`.
 * `download_dataset()` downloads only when called by the user; its
   download example is in `\dontrun{}`, and tests mock the download.
+
+## Downstream dependencies
+
+No CRAN reverse dependencies were found in the repository index refreshed
+on 17 December 2026.

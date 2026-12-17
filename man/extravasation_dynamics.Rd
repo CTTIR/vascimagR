@@ -75,7 +75,7 @@ of this method for measurement noise, not values from the literature.
 \examples{
 ph <- c("arterial", "portal", "delayed")
 imgs <- stats::setNames(lapply(ph, function(p) vsc_example("spleen", phase = p)), ph)
-ves <- vsc_example("spleen", "vessels")
+ves <- read_image(vsc_example("spleen", "vessels"))
 organs <- ves
 organs$data[!organs$data \%in\% 4:6] <- 0L
 vessels <- ves

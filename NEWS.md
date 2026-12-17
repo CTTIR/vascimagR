@@ -1,11 +1,19 @@
 # vascimagR 0.1.0
 
+* Load the example vessel label map before editing its voxel array in the
+  extravasation examples.
+
 First release: traumatic vascular injury imaging, CT angiography first.
 The domain-independent layer (image input, DICOM, QC, masks, agreement,
 plots, 3D meshes and the offline viewer) is shared with the sibling
 packages scimagR, tbimagR and thoraximagR.
 
 ## Vessel geometry
+
+* The bundled aortic reference now matches its documented interior range
+  (2.5% to 97.5%): mask-end sections are excluded, with all 39 retained
+  means, standard deviations and sample counts unchanged. The reference
+  generator uses the same range; endpoint interpolation remains constant.
 
 * `vessel_centerline()` finds the centerline and branches of a vessel mask
   in pure R, with the inscribed radius from a distance transform.

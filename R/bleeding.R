@@ -184,7 +184,7 @@ ct_phase_thresholds <- function() {
 #' @export
 #' @examples
 #' ct <- vsc_example("spleen", phase = "portal")
-#' ves <- vsc_example("spleen", "vessels")
+#' ves <- read_image(vsc_example("spleen", "vessels"))
 #' organs <- ves
 #' organs$data[!organs$data %in% 4:6] <- 0L      # spleen, liver, kidney
 #' vessels <- ves
@@ -296,7 +296,7 @@ detect_extravasation <- function(image, exclude = NULL, search = NULL,
 #' @examples
 #' ph <- c("arterial", "portal", "delayed")
 #' imgs <- stats::setNames(lapply(ph, function(p) vsc_example("spleen", phase = p)), ph)
-#' ves <- vsc_example("spleen", "vessels")
+#' ves <- read_image(vsc_example("spleen", "vessels"))
 #' organs <- ves
 #' organs$data[!organs$data %in% 4:6] <- 0L
 #' vessels <- ves

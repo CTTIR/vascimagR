@@ -85,9 +85,13 @@ ok <- rowSums(!is.finite(mat)) == 0
 lens <- summary_ts$length_mm[match(rownames(mat), summary_ts$case)]
 ok <- ok & lens >= 250 & lens <= 650 & apply(mat, 1, max) <= 60 & apply(mat, 1, min) >= 5
 mat <- mat[ok, , drop = FALSE]
-ref <- tibble::tibble(position = positions,
-                      mean_mm = round(colMeans(mat), 2),
-                      sd_mm = round(apply(mat, 2, stats::sd), 2),
+# the first and last sections are narrowed by the ends of the mask (end
+# caps); the shipped curve keeps 2.5 % to 97.5 % and contour_abnormality()
+# carries the end values on
+inner <- positions > 0 & positions < 1
+ref <- tibble::tibble(position = round(positions[inner], 3),
+                      mean_mm = round(colMeans(mat)[inner], 2),
+                      sd_mm = round(apply(mat, 2, stats::sd)[inner], 2),
                       n = nrow(mat))
 ref_dir <- file.path(root, "inst", "extdata", "reference")
 dir.create(ref_dir, showWarnings = FALSE, recursive = TRUE)
@@ -98,7 +102,7 @@ writeLines(c(
   "# TotalSegmentator v2.0.1 small subset (Wasserthal et al. 2023; Zenodo 10.5281/zenodo.10047263; CC BY 4.0)",
   sprintf("# with vascimagR %s vessel_centerline() and vessel_profile(); %s.",
           as.character(utils::packageVersion("vascimagR")), format(Sys.Date())),
-  "# Adults scanned for many reasons; not screened for aortic disease."
+  "# Adults scanned for many reasons; not screened for aortic disease; end sections (0, 1) left out."
 ), ref_file)
 suppressWarnings(readr::write_csv(ref, ref_file, append = TRUE, col_names = TRUE))
 write_result(tibble::tibble(
@@ -106,12 +110,13 @@ write_result(tibble::tibble(
   complete_aortas = sum(summary_ts$complete %in% TRUE),
   used_for_reference = nrow(mat),
   length_mean_mm = mean(lens[ok]), length_sd_mm = stats::sd(lens[ok]),
-  diameter_root_mm = ref$mean_mm[2], diameter_arch_mm = ref$mean_mm[positions == 0.2],
-  diameter_bifurcation_mm = ref$mean_mm[length(positions) - 1]
+  diameter_root_mm = ref$mean_mm[1], diameter_arch_mm = ref$mean_mm[ref$position == 0.2],
+  diameter_bifurcation_mm = ref$mean_mm[nrow(ref)]
 ), "v2-totalseg-summary.csv")
 
 # leave-one-out: how often does contour_abnormality(reference = "aorta")
 # flag a section in an aorta that was not part of the fit?
+mat <- mat[, inner, drop = FALSE]
 loo <- vapply(seq_len(nrow(mat)), function(i) {
   m <- colMeans(mat[-i, , drop = FALSE])
   s <- apply(mat[-i, , drop = FALSE], 2, stats::sd)
