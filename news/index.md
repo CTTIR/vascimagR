@@ -2,6 +2,9 @@
 
 ## vascimagR 0.1.0
 
+- Load the example vessel label map before editing its voxel array in
+  the extravasation examples.
+
 First release: traumatic vascular injury imaging, CT angiography first.
 The domain-independent layer (image input, DICOM, QC, masks, agreement,
 plots, 3D meshes and the offline viewer) is shared with the sibling
@@ -9,23 +12,33 @@ packages scimagR, tbimagR and thoraximagR.
 
 ### Vessel geometry
 
+- The bundled aortic reference now matches its documented interior range
+  (2.5% to 97.5%): mask-end sections are excluded, with all 39 retained
+  means, standard deviations and sample counts unchanged. The reference
+  generator uses the same range; endpoint interpolation remains
+  constant.
+
 - [`vessel_centerline()`](https://cttir.github.io/vascimagR/reference/vessel_centerline.md)
   finds the centerline and branches of a vessel mask in pure R, with the
   inscribed radius from a distance transform.
+
 - [`vessel_profile()`](https://cttir.github.io/vascimagR/reference/vessel_profile.md)
   samples cross-sections orthogonal to the centerline: area, equivalent,
   minimum and maximum diameter and ellipticity along the arc length;
   [`plot_vessel_profile()`](https://cttir.github.io/vascimagR/reference/plot_vessel_profile.md)
   draws them.
+
 - [`stenosis_percent()`](https://cttir.github.io/vascimagR/reference/stenosis_percent.md)
   gives the luminal narrowing with a distal (NASCET-like), a local or an
   area-based reference.
+
 - [`vessel_cpr()`](https://cttir.github.io/vascimagR/reference/vessel_cpr.md)
   and
   [`plot_cpr()`](https://cttir.github.io/vascimagR/reference/plot_cpr.md)
   build straightened and curved planar reformations;
   [`plot_mip()`](https://cttir.github.io/vascimagR/reference/plot_cpr.md)
   draws maximum intensity projections.
+
 - [`contour_abnormality()`](https://cttir.github.io/vascimagR/reference/contour_abnormality.md)
   flags local diameter outliers against a robust tapering fit or the
   normal aortic reference of

@@ -114,19 +114,18 @@ classes and mortality outcomes. *European Radiology* 35(11):6669-6681.
 ``` r
 ph <- c("arterial", "portal", "delayed")
 imgs <- stats::setNames(lapply(ph, function(p) vsc_example("spleen", phase = p)), ph)
-ves <- vsc_example("spleen", "vessels")
+ves <- read_image(vsc_example("spleen", "vessels"))
 organs <- ves
 organs$data[!organs$data %in% 4:6] <- 0L
-#> Error in `*tmp*`$data: $ operator is invalid for atomic vectors
 vessels <- ves
 vessels$data[!vessels$data %in% 1:3] <- 0L
-#> Error in `*tmp*`$data: $ operator is invalid for atomic vectors
 dyn <- extravasation_dynamics(imgs, exclude = vessels, organs = organs)
 dyn[, c("lesion", "class", "growth", "hu_change")]
-#> # A tibble: 1 × 4
-#>   lesion class           growth hu_change
-#>    <int> <chr>            <dbl>     <dbl>
-#> 1      1 active_bleeding   13.2      135.
+#> # A tibble: 2 × 4
+#>   lesion class                     growth hu_change
+#>    <int> <chr>                      <dbl>     <dbl>
+#> 1      1 active_bleeding             15.6      108.
+#> 2      2 contained_vascular_injury    0       -185.
 vsc_example_truth("bleeding")
 #> # A tibble: 12 × 6
 #>    phase    lesion          volume_ml    hu inside_spleen_ml class              

@@ -57,19 +57,16 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="vascimagr-010">vascimagR 0.1.0<a class="anchor" aria-label="anchor" href="#vascimagr-010"></a></h2>
-<p>First release: traumatic vascular injury imaging, CT angiography first. The domain-independent layer (image input, DICOM, QC, masks, agreement, plots, 3D meshes and the offline viewer) is shared with the sibling packages scimagR, tbimagR and thoraximagR.</p>
+<ul><li>Load the example vessel label map before editing its voxel array in the extravasation examples.</li>
+</ul><p>First release: traumatic vascular injury imaging, CT angiography first. The domain-independent layer (image input, DICOM, QC, masks, agreement, plots, 3D meshes and the offline viewer) is shared with the sibling packages scimagR, tbimagR and thoraximagR.</p>
 <div class="section level3">
 <h3 id="vessel-geometry-0-1-0">Vessel geometry<a class="anchor" aria-label="anchor" href="#vessel-geometry-0-1-0"></a></h3>
-<ul><li>
-<code><a href="../reference/vessel_centerline.html">vessel_centerline()</a></code> finds the centerline and branches of a vessel mask in pure R, with the inscribed radius from a distance transform.</li>
-<li>
-<code><a href="../reference/vessel_profile.html">vessel_profile()</a></code> samples cross-sections orthogonal to the centerline: area, equivalent, minimum and maximum diameter and ellipticity along the arc length; <code><a href="../reference/plot_vessel_profile.html">plot_vessel_profile()</a></code> draws them.</li>
-<li>
-<code><a href="../reference/stenosis_percent.html">stenosis_percent()</a></code> gives the luminal narrowing with a distal (NASCET-like), a local or an area-based reference.</li>
-<li>
-<code><a href="../reference/vessel_cpr.html">vessel_cpr()</a></code> and <code><a href="../reference/plot_cpr.html">plot_cpr()</a></code> build straightened and curved planar reformations; <code><a href="../reference/plot_cpr.html">plot_mip()</a></code> draws maximum intensity projections.</li>
-<li>
-<code><a href="../reference/contour_abnormality.html">contour_abnormality()</a></code> flags local diameter outliers against a robust tapering fit or the normal aortic reference of <code><a href="../reference/vsc_aorta_reference.html">vsc_aorta_reference()</a></code>; <code><a href="../reference/flap_length.html">flap_length()</a></code> measures low-attenuation intimal flaps inside the lumen; <code><a href="../reference/detect_pseudoaneurysm.html">detect_pseudoaneurysm()</a></code> finds and measures outpouchings of the lumen.</li>
+<ul><li><p>The bundled aortic reference now matches its documented interior range (2.5% to 97.5%): mask-end sections are excluded, with all 39 retained means, standard deviations and sample counts unchanged. The reference generator uses the same range; endpoint interpolation remains constant.</p></li>
+<li><p><code><a href="../reference/vessel_centerline.html">vessel_centerline()</a></code> finds the centerline and branches of a vessel mask in pure R, with the inscribed radius from a distance transform.</p></li>
+<li><p><code><a href="../reference/vessel_profile.html">vessel_profile()</a></code> samples cross-sections orthogonal to the centerline: area, equivalent, minimum and maximum diameter and ellipticity along the arc length; <code><a href="../reference/plot_vessel_profile.html">plot_vessel_profile()</a></code> draws them.</p></li>
+<li><p><code><a href="../reference/stenosis_percent.html">stenosis_percent()</a></code> gives the luminal narrowing with a distal (NASCET-like), a local or an area-based reference.</p></li>
+<li><p><code><a href="../reference/vessel_cpr.html">vessel_cpr()</a></code> and <code><a href="../reference/plot_cpr.html">plot_cpr()</a></code> build straightened and curved planar reformations; <code><a href="../reference/plot_cpr.html">plot_mip()</a></code> draws maximum intensity projections.</p></li>
+<li><p><code><a href="../reference/contour_abnormality.html">contour_abnormality()</a></code> flags local diameter outliers against a robust tapering fit or the normal aortic reference of <code><a href="../reference/vsc_aorta_reference.html">vsc_aorta_reference()</a></code>; <code><a href="../reference/flap_length.html">flap_length()</a></code> measures low-attenuation intimal flaps inside the lumen; <code><a href="../reference/detect_pseudoaneurysm.html">detect_pseudoaneurysm()</a></code> finds and measures outpouchings of the lumen.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="bleeding-0-1-0">Bleeding<a class="anchor" aria-label="anchor" href="#bleeding-0-1-0"></a></h3>

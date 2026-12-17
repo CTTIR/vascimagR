@@ -421,10 +421,19 @@ orthogonal sections do not cut all of it.</p>
 </h2>
 <p><code><a href="../reference/vessel_centerline.html">vessel_centerline()</a></code> and <code><a href="../reference/vessel_profile.html">vessel_profile()</a></code> on
 complete aortas (aortic root to bifurcation) of the TotalSegmentator
-small subset. The mean and standard deviation of the equivalent
-diameter, at 41 positions from the root (0) to the bifurcation (1), form
-the reference used by
-<code>contour_abnormality(reference = "aorta")</code>.</p>
+small subset. The mean and standard deviation of the equivalent diameter
+at 39 interior positions, from 2.5% to 97.5% of the root-to-bifurcation
+length, form the reference used by
+<code>contour_abnormality(reference = "aorta")</code>. The two mask-end
+sections are excluded; the nearest interior values extend to positions 0
+and 1. All retained means, standard deviations and sample counts are
+unchanged from the original fitted curve.</p>
+<p>The stored leave-one-out table below is a historical result for the
+earlier 41-position curve, including its endpoint sections. It does not
+evaluate the current 39-position reference. Re-running
+<code>validation/v2-aorta-reference.R</code> with the source masks
+produces the current interior-curve result; that scientific validation
+is separate from the package’s installation and regression checks.</p>
 <table style="width:100%;" class="table">
 <colgroup>
 <col width="19%">

@@ -117,12 +117,12 @@ Radiology* 21(3):227-233.
 ``` r
 ves <- vsc_example("aorta", "vessels")
 cl <- vessel_centerline(ves, label = 1)
-prof <- vessel_profile(ves, cl, label = 1)
+prof <- vessel_profile(ves, cl, label = 1, resolution_mm = 1)
 ca <- contour_abnormality(prof)
 attr(ca, "segments")
 #> # A tibble: 1 × 5
 #>   start_mm end_mm extent_mm max_z max_diameter_mm
 #>      <dbl>  <dbl>     <dbl> <dbl>           <dbl>
-#> 1     145.   158.      12.9  6.67            33.1
+#> 1     146.   158.      11.9  3.44            33.3
 plot_vessel_profile(ca)
 ```

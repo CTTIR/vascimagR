@@ -86,7 +86,7 @@ close(con)
 img <- read_nrrd(f)
 img
 #> <vsc_image> 4 x 3 x 2 voxels of 0.8 x 0.8 x 2.5 mm; values 1 to 24
-#> File: /tmp/RtmpnCFOEo/file1c6d724bdc0a.nrrd
+#> File: /tmp/RtmpuwJzq0/file1bc14754058f.nrrd
 img$affine   # x and y flipped from LPS to RAS
 #>      [,1] [,2] [,3] [,4]
 #> [1,] -0.8  0.0  0.0  -10

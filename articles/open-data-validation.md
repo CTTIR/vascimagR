@@ -76,9 +76,20 @@ orthogonal sections do not cut all of it.
 and
 [`vessel_profile()`](https://cttir.github.io/vascimagR/reference/vessel_profile.md)
 on complete aortas (aortic root to bifurcation) of the TotalSegmentator
-small subset. The mean and standard deviation of the equivalent
-diameter, at 41 positions from the root (0) to the bifurcation (1), form
-the reference used by `contour_abnormality(reference = "aorta")`.
+small subset. The mean and standard deviation of the equivalent diameter
+at 39 interior positions, from 2.5% to 97.5% of the root-to-bifurcation
+length, form the reference used by
+`contour_abnormality(reference = "aorta")`. The two mask-end sections
+are excluded; the nearest interior values extend to positions 0 and 1.
+All retained means, standard deviations and sample counts are unchanged
+from the original fitted curve.
+
+The stored leave-one-out table below is a historical result for the
+earlier 41-position curve, including its endpoint sections. It does not
+evaluate the current 39-position reference. Re-running
+`validation/v2-aorta-reference.R` with the source masks produces the
+current interior-curve result; that scientific validation is separate
+from the package’s installation and regression checks.
 
 | dataset | cases | complete_aortas | used_for_reference | length_mean_mm | length_sd_mm | diameter_root_mm | diameter_arch_mm | diameter_bifurcation_mm |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|

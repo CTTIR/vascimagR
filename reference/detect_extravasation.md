@@ -147,19 +147,18 @@ classes and mortality outcomes. *European Radiology* 35(11):6669-6681.
 
 ``` r
 ct <- vsc_example("spleen", phase = "portal")
-ves <- vsc_example("spleen", "vessels")
+ves <- read_image(vsc_example("spleen", "vessels"))
 organs <- ves
 organs$data[!organs$data %in% 4:6] <- 0L      # spleen, liver, kidney
-#> Error in `*tmp*`$data: $ operator is invalid for atomic vectors
 vessels <- ves
 vessels$data[!vessels$data %in% 1:3] <- 0L
-#> Error in `*tmp*`$data: $ operator is invalid for atomic vectors
 ae <- detect_extravasation(ct, exclude = vessels, organs = organs)
 ae
-#> # A tibble: 1 × 12
+#> # A tibble: 2 × 12
 #>   component volume_ml mean_hu max_hu organ     x     y     z axial_area_mm2
 #>       <int>     <dbl>   <dbl>  <int> <int> <dbl> <dbl> <dbl>          <dbl>
-#> 1         1      0.96    220.    248    NA -89.6 -26.2 -28.8            116
+#> 1         1     1.43     220.    248    NA -88   -26   -28              148
+#> 2         2     0.248    174.    183     4 -68.3 -17.9  14.8             36
 #> # ℹ 3 more variables: axial_perimeter_mm <dbl>, max_length_mm <dbl>,
 #> #   min_length_mm <dbl>
 ```
