@@ -98,7 +98,7 @@ slice-level labels of the RSNA 2023 abdominal trauma data.
 }
 \examples{
 ct <- vsc_example("spleen", phase = "portal")
-ves <- vsc_example("spleen", "vessels")
+ves <- read_image(vsc_example("spleen", "vessels"))
 organs <- ves
 organs$data[!organs$data \%in\% 4:6] <- 0L      # spleen, liver, kidney
 vessels <- ves

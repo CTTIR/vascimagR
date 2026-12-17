@@ -135,10 +135,26 @@ test_that("geometry functions check their input", {
 
 test_that("the aortic reference is a documented curve", {
   ref <- vsc_aorta_reference()
-  expect_equal(ref$position[c(1, nrow(ref))], c(0, 1))
+  expect_equal(nrow(ref), 39L)
+  expect_equal(ref$position, seq(0.025, 0.975, by = 0.025))
   expect_true(all(ref$mean_mm > 10 & ref$mean_mm < 45))
   expect_true(all(ref$sd_mm > 0))
   expect_true(any(grepl("TotalSegmentator", attr(ref, "provenance"))))
   # the aorta tapers from the root to the bifurcation
   expect_gt(ref$mean_mm[2], ref$mean_mm[nrow(ref) - 1])
+})
+
+
+test_that("the aortic reference carries interior values to mask ends", {
+  diameter <- c(32.41, 32.41, 25.61, 18.54, 18.54)
+  profile <- data.frame(
+    branch = 1L, arc_mm = c(0, 10, 200, 390, 400),
+    area_mm2 = pi * (diameter / 2)^2,
+    eq_diameter_mm = diameter, min_diameter_mm = diameter,
+    max_diameter_mm = diameter, ellipticity = 1
+  )
+  result <- contour_abnormality(profile, reference = "aorta", scale = FALSE)
+  expect_equal(result$expected_mm, diameter)
+  expect_equal(result$z, rep(0, 5), tolerance = 1e-12)
+  expect_false(any(result$abnormal))
 })

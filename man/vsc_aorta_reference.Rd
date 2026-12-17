@@ -12,8 +12,11 @@ attribute \code{provenance}.
 }
 \description{
 The reference curve used by \code{\link[=contour_abnormality]{contour_abnormality()}} with \code{reference = "aorta"}: mean and standard deviation of the equivalent aortic diameter
-at 41 positions along the aorta, from the aortic root (position 0) to
-the bifurcation (position 1), measured by \code{\link[=vessel_centerline]{vessel_centerline()}} and
+at 39 positions along the aorta, from 2.5 \% to 97.5 \% of the way from
+the aortic root (position 0) to the bifurcation (position 1); the end
+sections are left out because the ends of a mask narrow the measured
+sections, and \code{\link[=contour_abnormality]{contour_abnormality()}} carries the end values on to 0
+and 1. The curve was measured by \code{\link[=vessel_centerline]{vessel_centerline()}} and
 \code{\link[=vessel_profile]{vessel_profile()}} on aorta masks of the TotalSegmentator dataset
 (Wasserthal et al. 2023; CC BY 4.0). Only the fitted summary is shipped,
 no image data. How it was made, on which cases, and how it compares

@@ -94,7 +94,7 @@ anticipated. \emph{American Journal of Surgery} 212(6):1167-1174.
 Miller PR, Fabian TC, Croce MA, et al. (2002). Prospective screening
 for blunt cerebrovascular injuries: analysis of diagnostic modalities
 and outcomes. \emph{Annals of Surgery} 236(3):386-395.
-\doi{10.1097/01.SLA.0000027174.01008.A0}
+\doi{10.1097/00000658-200209000-00015}
 
 Kim DY, Biffl W, Bokhari F, et al. (2020). Evaluation and management of
 blunt cerebrovascular injury: a practice management guideline from the
