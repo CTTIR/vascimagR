@@ -15,6 +15,10 @@ The note identifies this as a new submission. The test suite recorded
 1,044 passing assertions and 9 expected skips, with no failures or warnings.
 Both example modes passed without timing notes.
 
+The BCVI screening reference uses the registered DOI for Miller et al.
+(2002); the incoming check now reports no invalid DOI.
+
+
 ## Notes for CRAN
 
 * The tool checks refer to external software that is declared in

@@ -1,5 +1,8 @@
 # vascimagR 0.1.0
 
+* Use the registered DOI for Miller et al. (2002) in the BCVI screening
+  reference.
+
 * Load the example vessel label map before editing its voxel array in the
   extravasation examples.
 
