@@ -52,7 +52,7 @@ convert_batch(reg[1, ],
   nifti_root = file.path(tempdir(), "nifti")
 )
 #> Warning: Conversion failed for VSC001/ses-01: DICOM directory not found:
-#> /tmp/RtmpqahLkC/dicom/VSC001/ses-01
+#> /tmp/RtmpVYQbf6/dicom/VSC001/ses-01
 #> Batch conversion: 0 succeeded, 1 failed.
 #> # A tibble: 1 × 4
 #>   pat_id session status n_files
