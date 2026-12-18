@@ -9,8 +9,8 @@ library(ggplot2)
 Most signs of arterial injury on CT angiography are changes of the
 vessel’s shape: a narrowing (Biffl grade II), an intimal flap, an
 outpouching (pseudoaneurysm, Biffl grade III; external contour
-abnormality of the aorta). This vignette measures them on the bundled
-phantoms, whose true geometry is known.
+abnormality of the aorta). These features are measured on the supplied
+phantoms, for which the underlying geometry is known.
 
 ``` r
 
@@ -137,9 +137,10 @@ truth$value[truth$structure == "pseudoaneurysm" & truth$phantom == "carotid" &
 #> [1] 173.25
 ```
 
-The volume is underestimated (here by about a fifth), because the
-orthogonal sections near the neck of a sac that sits on one side of a
-curved vessel do not cut all of it. Report such volumes as estimates.
+In this example, the volume is underestimated by about a fifth. For a
+sac situated on one side of a curved vessel, the orthogonal sections
+near the neck do not encompass the entire sac. Report such volumes as
+estimates.
 
 The measurements feed the Biffl/Denver grade directly:
 
@@ -183,8 +184,9 @@ if (has_pw) patchwork::wrap_plots(p1, p2) else p1
 
 ![](vessel-geometry_files/figure-html/carotid-cpr-1.png)
 
-The intramural haematoma shows as the grey rim around the narrowed lumen
-(dashed line), the pseudoaneurysm as the round outpouching above.
+The intramural haematoma is visible as a grey rim surrounding the
+narrowed lumen (dashed line). The round outpouching above corresponds to
+the pseudoaneurysm.
 
 On the aorta the CPR shows the intimal flap:
 

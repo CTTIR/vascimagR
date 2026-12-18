@@ -97,7 +97,7 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/vascimagR" class="external-link">vascimagR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p>The grading systems of vascular injury are built from a handful of
+<p>Grading systems for vascular injury are based on a limited number of
 imaging features and clinical findings. vascimagR encodes each of them
 as a vectorised R function that takes those features, so the grades can
 be computed for a whole study table at once and fed directly from the
@@ -167,8 +167,8 @@ be decided and give <code>NA</code>.</p>
 <h3 id="grading-biffl-denver-scale">Grading: Biffl (Denver) scale<a class="anchor" aria-label="anchor" href="#grading-biffl-denver-scale"></a>
 </h3>
 <p><code><a href="../reference/grade_biffl.html">grade_biffl()</a></code> takes the CT angiographic features of a
-cervical artery. The degree of luminal narrowing separates grade I
-(below 25 %) from grade II (25 % or more); it comes straight from
+cervical artery. Grade I (below 25 %) and grade II (25 % or more) are
+distinguished by the degree of luminal narrowing obtained directly from
 <code><a href="../reference/stenosis_percent.html">stenosis_percent()</a></code>.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/grade_biffl.html">grade_biffl</a></span><span class="op">(</span>dissection <span class="op">=</span> <span class="cn">TRUE</span>, narrowing_pct <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">25</span>, <span class="fl">60</span><span class="op">)</span><span class="op">)</span></span>
@@ -432,8 +432,8 @@ phantom with <code><a href="../reference/bleed_containment.html">bleed_containme
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> spleen              5                <span style="color: #BB0000;">NA</span>     5 FALSE</span></span></code></pre></div>
 <p>The WSES classification adds haemodynamic status to the anatomical
 grade. <code><a href="../reference/wses_instability.html">wses_instability()</a></code> applies the WSES definition of
-instability and <code><a href="../reference/wses_instability.html">shock_index()</a></code> gives heart rate over
-systolic pressure.</p>
+instability. The shock index is calculated by <code><a href="../reference/wses_instability.html">shock_index()</a></code>
+as the ratio of heart rate to systolic pressure.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/wses_instability.html">shock_index</a></span><span class="op">(</span>hr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">80</span>, <span class="fl">120</span><span class="op">)</span>, sbp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">120</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.6666667 1.2000000</span></span>

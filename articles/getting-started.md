@@ -6,14 +6,14 @@ library(vascimagR)
 library(ggplot2)
 ```
 
-vascimagR turns CT angiography of injured vessels into the numbers a
-trauma study reports: vessel diameters and narrowing, pseudoaneurysm and
-haematoma volumes, the length of an intimal flap, active extravasation
-of contrast across contrast phases, and the clinical grades built on
-them (Biffl/Denver, the blunt thoracic aortic injury schemes, AAST 2018
-and WSES). Everything in this vignette runs in R on small synthetic
-phantoms that ship with the package; no external tool and no patient
-data are needed.
+In vascimagR, the following parameters used in trauma studies are
+derived from CT angiography of injured vessels: vessel diameters and
+narrowing, pseudoaneurysm and haematoma volumes, the length of an
+intimal flap, active extravasation of contrast across contrast phases,
+and the clinical grades built on them (Biffl/Denver, the blunt thoracic
+aortic injury schemes, AAST 2018 and WSES). Everything in this vignette
+runs in R on small synthetic phantoms that ship with the package; no
+external tool and no patient data are needed.
 
 ## What ships with the package
 

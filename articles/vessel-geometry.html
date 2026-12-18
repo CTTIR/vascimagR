@@ -100,8 +100,8 @@
 <p>Most signs of arterial injury on CT angiography are changes of the
 vessel’s shape: a narrowing (Biffl grade II), an intimal flap, an
 outpouching (pseudoaneurysm, Biffl grade III; external contour
-abnormality of the aorta). This vignette measures them on the bundled
-phantoms, whose true geometry is known.</p>
+abnormality of the aorta). These features are measured on the supplied
+phantoms, for which the underlying geometry is known.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">truth</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/vsc_example.html">vsc_example_truth</a></span><span class="op">(</span><span class="st">"geometry"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
@@ -197,9 +197,9 @@ sac volume and a voxel mask of it.</p>
 <span><span class="va">truth</span><span class="op">$</span><span class="va">value</span><span class="op">[</span><span class="va">truth</span><span class="op">$</span><span class="va">structure</span> <span class="op">==</span> <span class="st">"pseudoaneurysm"</span> <span class="op">&amp;</span> <span class="va">truth</span><span class="op">$</span><span class="va">phantom</span> <span class="op">==</span> <span class="st">"carotid"</span> <span class="op">&amp;</span></span>
 <span>              <span class="va">truth</span><span class="op">$</span><span class="va">quantity</span> <span class="op">==</span> <span class="st">"volume"</span><span class="op">]</span></span>
 <span><span class="co">#&gt; [1] 173.25</span></span></code></pre></div>
-<p>The volume is underestimated (here by about a fifth), because the
-orthogonal sections near the neck of a sac that sits on one side of a
-curved vessel do not cut all of it. Report such volumes as
+<p>In this example, the volume is underestimated by about a fifth. For a
+sac situated on one side of a curved vessel, the orthogonal sections
+near the neck do not encompass the entire sac. Report such volumes as
 estimates.</p>
 <p>The measurements feed the Biffl/Denver grade directly:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -230,9 +230,9 @@ carotid next to its straightened CPR:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Projected (from the left)"</span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">has_pw</span><span class="op">)</span> <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html" class="external-link">wrap_plots</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span><span class="op">)</span> <span class="kw">else</span> <span class="va">p1</span></span></code></pre></div>
 <p><img src="vessel-geometry_files/figure-html/carotid-cpr-1.png" class="r-plt" alt="" width="672"></p>
-<p>The intramural haematoma shows as the grey rim around the narrowed
-lumen (dashed line), the pseudoaneurysm as the round outpouching
-above.</p>
+<p>The intramural haematoma is visible as a grey rim surrounding the
+narrowed lumen (dashed line). The round outpouching above corresponds to
+the pseudoaneurysm.</p>
 <p>On the aorta the CPR shows the intimal flap:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">av</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/vsc_image.html">read_image</a></span><span class="op">(</span><span class="fu"><a href="../reference/vsc_example.html">vsc_example</a></span><span class="op">(</span><span class="st">"aorta"</span>, <span class="st">"vessels"</span><span class="op">)</span><span class="op">)</span></span>

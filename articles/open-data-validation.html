@@ -97,10 +97,10 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/vascimagR" class="external-link">vascimagR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p>vascimagR is checked in two ways: on the bundled phantoms, whose
-truth is known exactly, and on open imaging data with expert
-segmentations. The scripts are in the package sources under
-<code>validation/</code> (<code>v1-phantoms.R</code> to
+<p>The assessments of vascimagR are based on two sources, namely the
+supplied phantoms with exactly known reference values and open imaging
+data with expert segmentations. The scripts are in the package sources
+under <code>validation/</code> (<code>v1-phantoms.R</code> to
 <code>v7-rsna-extravasation.R</code>). Each reads the location of its
 data from an environment variable, skips cleanly when it is not set,
 unpacks archives to a temporary folder that it deletes afterwards and
@@ -428,7 +428,7 @@ length, form the reference used by
 sections are excluded; the nearest interior values extend to positions 0
 and 1. All retained means, standard deviations and sample counts are
 unchanged from the original fitted curve.</p>
-<p>The stored leave-one-out table below is a historical result for the
+<p>The stored leave-one-out table reports the historical result for the
 earlier 41-position curve, including its endpoint sections. It does not
 evaluate the current 39-position reference. Re-running
 <code>validation/v2-aorta-reference.R</code> with the source masks
@@ -645,9 +645,9 @@ specificity.</p>
 <h2 id="v6-digital-subtraction-angiography">V6: digital subtraction angiography<a class="anchor" aria-label="anchor" href="#v6-digital-subtraction-angiography"></a>
 </h2>
 <p>The vessel masks of DIAS are treated as one-slice volumes. The mean
-width from the inscribed radius along the centerline is compared with an
-independent estimate, the mask area divided by the centerline
-length.</p>
+width derived from the inscribed radius along the centerline is compared
+with an independent estimate obtained by dividing the mask area by the
+centerline length.</p>
 <table class="table">
 <colgroup>
 <col width="14%">

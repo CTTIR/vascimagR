@@ -7,12 +7,13 @@ library(ggplot2)
 ```
 
 On multiphase CT of an injured solid organ, contrast outside the vessels
-means a vascular injury. How it behaves between phases tells the kind of
-injury: active bleeding grows and keeps its density or fades only slowly
-into a larger pool, while a contained vascular injury (pseudoaneurysm,
-arteriovenous fistula) follows the attenuation of the vessels and washes
-out (AAST Organ Injury Scale 2018). This vignette measures both on the
-spleen phantom, together with the haemoperitoneum and the sentinel clot.
+means a vascular injury. The type of injury is distinguished by the
+change in contrast between phases: active bleeding grows and keeps its
+density or fades only slowly into a larger pool, while a contained
+vascular injury (pseudoaneurysm, arteriovenous fistula) follows the
+attenuation of the vessels and washes out (AAST Organ Injury Scale
+2018). This vignette measures both on the spleen phantom, together with
+the haemoperitoneum and the sentinel clot.
 
 ## The phantom
 
@@ -136,11 +137,11 @@ knitr::kable(dyn[, c("lesion", "class", "volume_ml_arterial", "volume_ml_portal"
 | 1 | active_bleeding | 0.26 | 1.43 | 4.12 | 82.07 | 189.93 | 40 | slow |
 | 2 | contained_vascular_injury | 0.88 | 0.25 | 0.00 | 300.35 | 115.01 | 40 | slow |
 
-The active bleed grows more than tenfold from the arterial to the
-delayed phase; the pseudoaneurysm keeps its size and loses its density
-with the vessels. The change of the axial perimeter of the bleed between
-the arterial and portal venous phases gives its dynamics class after
-Chomchalerm et al. (2025):
+From the arterial to the delayed phase, the active bleed increases more
+than tenfold. The pseudoaneurysm remains unchanged in size and decreases
+in density in parallel with the vessels. The change of the axial
+perimeter of the bleed between the arterial and portal venous phases
+gives its dynamics class after Chomchalerm et al. (2025):
 [`avce_class()`](https://cttir.github.io/vascimagR/reference/avce_class.md).
 
 ``` r

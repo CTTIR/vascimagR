@@ -6,7 +6,7 @@ library(vascimagR)
 library(ggplot2)
 ```
 
-The grading systems of vascular injury are built from a handful of
+Grading systems for vascular injury are based on a limited number of
 imaging features and clinical findings. vascimagR encodes each of them
 as a vectorised R function that takes those features, so the grades can
 be computed for a whole study table at once and fed directly from the
@@ -84,9 +84,9 @@ be decided and give `NA`.
 ### Grading: Biffl (Denver) scale
 
 [`grade_biffl()`](https://cttir.github.io/vascimagR/reference/grade_biffl.md)
-takes the CT angiographic features of a cervical artery. The degree of
-luminal narrowing separates grade I (below 25 %) from grade II (25 % or
-more); it comes straight from
+takes the CT angiographic features of a cervical artery. Grade I (below
+25 %) and grade II (25 % or more) are distinguished by the degree of
+luminal narrowing obtained directly from
 [`stenosis_percent()`](https://cttir.github.io/vascimagR/reference/stenosis_percent.md).
 
 ``` r
@@ -230,9 +230,10 @@ aast
 The WSES classification adds haemodynamic status to the anatomical
 grade.
 [`wses_instability()`](https://cttir.github.io/vascimagR/reference/wses_instability.md)
-applies the WSES definition of instability and
+applies the WSES definition of instability. The shock index is
+calculated by
 [`shock_index()`](https://cttir.github.io/vascimagR/reference/wses_instability.md)
-gives heart rate over systolic pressure.
+as the ratio of heart rate to systolic pressure.
 
 ``` r
 

@@ -6,15 +6,15 @@ library(vascimagR)
 library(ggplot2)
 ```
 
-vascimagR is checked in two ways: on the bundled phantoms, whose truth
-is known exactly, and on open imaging data with expert segmentations.
-The scripts are in the package sources under `validation/`
-(`v1-phantoms.R` to `v7-rsna-extravasation.R`). Each reads the location
-of its data from an environment variable, skips cleanly when it is not
-set, unpacks archives to a temporary folder that it deletes afterwards
-and writes only numbers to `validation/results/`. No images or
-case-level data of the open collections are shown here or shipped with
-the package.
+The assessments of vascimagR are based on two sources, namely the
+supplied phantoms with exactly known reference values and open imaging
+data with expert segmentations. The scripts are in the package sources
+under `validation/` (`v1-phantoms.R` to `v7-rsna-extravasation.R`). Each
+reads the location of its data from an environment variable, skips
+cleanly when it is not set, unpacks archives to a temporary folder that
+it deletes afterwards and writes only numbers to `validation/results/`.
+No images or case-level data of the open collections are shown here or
+shipped with the package.
 
 | Run | Data | Licence / terms | What is measured |
 |----|----|----|----|
@@ -84,7 +84,7 @@ are excluded; the nearest interior values extend to positions 0 and 1.
 All retained means, standard deviations and sample counts are unchanged
 from the original fitted curve.
 
-The stored leave-one-out table below is a historical result for the
+The stored leave-one-out table reports the historical result for the
 earlier 41-position curve, including its endpoint sections. It does not
 evaluate the current 39-position reference. Re-running
 `validation/v2-aorta-reference.R` with the source masks produces the
@@ -156,8 +156,9 @@ reports a narrowing of 25 % or more (the Biffl grade II threshold) or 50
 ## V6: digital subtraction angiography
 
 The vessel masks of DIAS are treated as one-slice volumes. The mean
-width from the inscribed radius along the centerline is compared with an
-independent estimate, the mask area divided by the centerline length.
+width derived from the inscribed radius along the centerline is compared
+with an independent estimate obtained by dividing the mask area by the
+centerline length.
 
 | dataset | masks | failed | branches_median | width_dt_median_px | width_area_median_px | width_ratio_median | width_ratio_iqr | width_correlation | seconds_median |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
