@@ -50,7 +50,7 @@ truth[truth$phantom == "tubes", c("structure", "quantity", "value")]
 prof_curved <- vessel_profile(tubes, curved, label = 9)
 summary(prof_curved$eq_diameter_mm)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.9772  7.9439  7.9739  7.7858  8.0162  8.7404
+#>  0.9772  7.9476  7.9739  7.7853  8.0162  8.7358
 ```
 
 The curved tube is 8 mm wide along its whole 120 degree bend; the
