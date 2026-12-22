@@ -1,5 +1,8 @@
 # Getting started: measuring vascular injuries on CT angiography
 
+The Zenodo DOI `10.5281/zenodo.25522744` is reserved for `vascimagR` and
+will resolve after publication.
+
 ``` r
 
 library(vascimagR)

@@ -1,5 +1,8 @@
 # vascimagR ![vascimagR logo](reference/figures/logo-with-name.png)
 
+The Zenodo DOI `10.5281/zenodo.25522744` is reserved for `vascimagR` and
+will resolve after publication.
+
 Building blocks for the analysis of traumatic vascular injuries on CT
 angiography and multiphase CT, in research and teaching. The package
 turns vessel masks into centerlines, diameter and area profiles,
