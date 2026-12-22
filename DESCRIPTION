@@ -3,7 +3,7 @@ Title: Traumatic Vascular Injury Imaging: CT Angiography and Scores
 Version: 0.1.0
 Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
                    email = "raban.heller@uni-ulm.de",
-      comment = c(affiliation = "Ulm University"))
+      comment = c(ORCID = "0000-0001-8006-9742", affiliation = "Ulm University"))
 Description: Building blocks for the analysis of traumatic vascular
     injuries on computed tomography (CT) angiography and multiphase CT, in
     research and teaching. Grades and screening rules are encoded from

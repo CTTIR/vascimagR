@@ -7,6 +7,8 @@
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
+The Zenodo DOI `10.5281/zenodo.25522744` is reserved for `vascimagR` and will resolve after publication.
+
 Building blocks for the analysis of traumatic vascular injuries on CT
 angiography and multiphase CT, in research and teaching. The package turns
 vessel masks into centerlines, diameter and area profiles, stenosis

@@ -1,11 +1,14 @@
 ---
 title: "Bleeding: contrast phases, active extravasation and haemoperitoneum"
+author: "R. Heller ([ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Bleeding: contrast phases, active extravasation and haemoperitoneum}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+The Zenodo DOI `10.5281/zenodo.25522744` is reserved for `vascimagR` and will resolve after publication.
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
